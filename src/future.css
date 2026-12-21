@@ -1,0 +1,178 @@
+.ft {
+  min-height: 100%;
+  padding-bottom: 6vh;
+  color: var(--ink);
+  --pearl:#d8e8da;
+  --faint:#bfd5ce;
+  background: radial-gradient(ellipse 62% 55% at 5% 85%, #16443d55, transparent);
+}
+.ft-horizon {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  justify-items: center;
+  padding: clamp(25px,4.8vh,62px) 9vw clamp(34px,6vh,70px);
+  text-align: center;
+  overflow: hidden;
+  background: radial-gradient(ellipse 50% 48% at 50% 104%,#e9ad9270,#92283954 28%,transparent 96%);
+}
+.ft-horizon:after, .ft-horizon:before {
+  position: absolute;
+  content: '';
+  z-index: -1;
+  border-radius: 50%;
+}
+.ft-horizon:after {
+  top: calc(100% - 8px);
+  background: #ffefcd;
+  width: 70px;
+  height: 70px;
+  box-shadow: 0 0 12px #ffc291,0 0 50px 26px #ed997faf,0 0 103px 54px #db708474;
+}
+.ft-horizon:before {
+  width: 112vw;
+  height: 31vw;
+  top: 92%;
+  border-top: 1px solid #ffcfa6bc;
+  box-shadow: 0 -3px 22px #ffc3be54,0 -8px 45px #47847322;
+}
+.ft-horizon h1 {
+  font:400 clamp(26px,3vw,46px)/1.6 var(--serif);
+  color: #fff1d5;
+  text-wrap: balance;
+  margin-top: 10px;
+  text-shadow: 0 2px 14px #103636;
+}
+.ft-horizon svg { color: var(--gold); filter: drop-shadow(0 0 8px var(--rose)); }
+.ft-panels {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  position: relative;
+  margin: clamp(26px,4vh,54px) auto 0;
+  width: min(88vw,1050px);
+  gap: clamp(55px,10vw,136px);
+}
+.ft-panels:before {
+  position: absolute;
+  content: '';
+  background: linear-gradient(transparent,#e4b9b860,transparent);
+  width: 1px;
+  top: -4%;
+  bottom: -4%;
+  left: 50%;
+}
+.ft-panels > article { min-width: 0 }
+.ft-panels h2 { font: 400 clamp(29px,2.6vw,40px)/1.65 var(--script); color:var(--gold); }
+.ft-panels p { color:var(--pearl); font-size:15px; line-height:1.95; margin-top:7px; text-wrap: balance }
+.ft-wishes ul { padding:0; margin:12px 0 21px; list-style:none }
+.ft-wishes li { display:flex; align-items:center; gap: 5px; border-bottom:1px solid #ffddad26 }
+.ft-check {
+  flex:1;
+  display:flex;
+  gap:16px;
+  align-items:center;
+  text-align:right;
+  font:clamp(20px,1.72vw,25px)/1.55 var(--serif);
+  padding:15px 1px;
+  min-width:0;
+  overflow-wrap:anywhere;
+}
+.ft-check small, .ft-letter small {
+  font:13px/1.75 var(--sans);
+  display:flex;
+  gap:6px;
+  align-items:center;
+  color:var(--faint);
+}
+.ft-check small svg { color:var(--rose) }
+.ft-check > svg { color: var(--gold); transition: transform .35s }
+.ft-check[aria-pressed=true] { color: #fae4bf }
+.ft-check[aria-pressed=true] > svg {
+  transform:scale(1.12);
+  filter:drop-shadow(0 0 11px #ffd990c9);
+}
+.ft-check:hover > svg { transform: scale(1.2) rotate(-14deg) }
+.ft-time { display:flex; flex-direction:column; align-items:center; text-align:center }
+.ft-time p { font:22px/1.6 var(--serif) }
+.ft-compose { margin:19px 0 }
+.ft-capsule {
+  width:min(83%,clamp(202px,31vh,270px));
+  margin-bottom:-5px;
+  filter:drop-shadow(0 0 17px #ffb89947);
+  background:radial-gradient(ellipse closest-side,#e685ad26,transparent);
+  animation:ft-sway 6s ease-in-out infinite alternate;
+}
+.ft-sandfall { animation:ft-flow 1.2s linear infinite }
+@keyframes ft-flow { to {stroke-dashoffset:-20} }
+@keyframes ft-sway { to {transform:translateY(-8px) rotate(-4deg)} }
+.ft-static .ft-capsule,.ft-static .ft-sandfall { animation:none }
+.ft .soft.gold { background:linear-gradient(125deg,#99638331,#e8b28321) }
+.ft .soft.gold:hover { border-color:var(--gold); background:#edbf9329 }
+.ft-letter {
+  display:flex;
+  align-items:center;
+  gap:16px;
+  padding:12px 5px;
+  border-top:1px solid var(--line);
+  text-align:right;
+  width:100%;
+  overflow-wrap:anywhere;
+  font:22px/1.6 var(--serif);
+}
+.ft-letter span { flex:1; min-width:0 }
+.ft-letter svg { color: var(--rose) }
+.ft-letter:disabled { opacity:1; color:var(--pearl) }
+.ft-letter:not(:disabled):hover {color: var(--gold)}
+.ft-countdown, .ft-event, .ft-clock { display:flex; align-items:center; justify-content:center; gap:clamp(14px,3vw,38px) }
+.ft-countdown {
+  padding: 20px 6vw;
+  border-bottom:1px solid #ffddad18;
+  background:linear-gradient(180deg,#b3728d18,transparent);
+  text-align:center;
+  color:var(--gold)
+}
+.ft-event { min-width:0; overflow-wrap:anywhere }
+.ft-event small, .ft-event time { color:var(--pearl); display:block; font-size:13px }
+.ft-event strong { font:400 27px/1.4 var(--serif) }
+.ft-clock { gap:12px; padding-inline-start:3vw; border-inline-start:1px solid var(--line) }
+.ft-clock span { min-width:48px; display:grid; justify-items:center; font-size:12px; color:var(--faint) }
+.ft-clock b { font:500 27px/1.3 var(--sans); color:var(--ink); font-variant-numeric:tabular-nums }
+.pop.ft-modal {width:min(92vw,480px); overflow-wrap:anywhere}
+.ft-modal form { display:grid; gap:16px; margin-top:16px; grid-template-columns:minmax(0,1fr) }
+.ft-modal label { display:grid; gap:6px; font-size:14px; color:var(--gold) }
+.ft-modal small, .ft-modal time { color:#d8e8da; line-height:1.8 }
+.ft-modal input, .ft-modal textarea {
+  border:1px solid var(--line);
+  border-radius:12px;
+  color:var(--ink);
+  padding:9px 12px;
+  background:#04181d9c;
+  width:100%;
+  min-width:0;
+  font-size:16px;
+  resize:vertical;
+}
+.ft-kind { display:flex; flex-wrap:wrap; gap:8px }
+.ft-kind button { flex:1; padding:7px; font-size:14px; border:1px solid var(--line); border-radius:10px; white-space:nowrap }
+.ft-kind button[aria-pressed=true] { border-color:var(--gold); color:var(--gold); background:#ad77402f }
+.ft-remove { color:var(--rose); font-size:14px }
+.ft-read { margin:22px auto 0; white-space:pre-wrap; font:24px/1.85 var(--serif) }
+@media(max-width:720px){
+  .ft-horizon { padding:26px 8vw 32px }
+  .ft-horizon h1 {font-size:clamp(23px,5.8vw,30px)}
+  .ft-panels { width:min(88vw,490px); grid-template-columns:minmax(0,1fr); gap:38px }
+  .ft-panels:before {display:none}
+  .ft-panels p {font-size:14px}
+  .ft-time p {font-size:21px}
+  .ft-wishes h2,.ft-wishes p {text-align:center}
+  .ft-check { gap:12px; padding:11px 0 }
+  .ft-add {margin:auto}
+  .ft-countdown {padding:16px 3vw; gap:5px}
+  .ft-event {flex-direction:column; gap:10px}
+  .ft-clock {padding:0; border:0; gap:4px}
+  .ft-clock b {font-size:23px}
+  .ft-time { border-top:1px solid var(--line); padding-top:22px }
+  .ft-capsule {width:min(74%,200px)}
+  .pop.ft-modal {padding:20px}
+}

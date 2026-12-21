@@ -1,0 +1,77 @@
+/* Small original motifs shared by the scrapbook, Christmas letters and the album. */
+:root {
+  --festive-holly: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 108 54'><g stroke='%23d5b77c' stroke-width='1.1' fill='%231e6a50' stroke-linejoin='round'><path d='M86 31Q63 26 57 27Q59 16 44 13Q53 12 52 3Q62 11 70 6Q70 14 79 12Q76 20 86 31Z'/><path d='M81 30Q70 36 67 45Q56 41 45 49Q45 40 34 39Q42 36 39 29Q49 34 50 28Q58 31 81 30Z' fill='%23196149'/><path d='M66 28Q51 26 40 31Q34 24 21 27Q21 21 4 17Q17 18 21 12Q30 20 36 13Q41 21 49 17Q53 24 66 28Z' fill='%232b7858'/><path d='M12 19Q44 21 70 30L95 33M50 44Q75 28 91 33M60 11L81 30' fill='none'/></g><g fill='%23b32c32' stroke='%23f0be79' stroke-width='.95'><circle cx='90' cy='24' r='7'/><circle cx='80' cy='34' r='7'/><circle cx='93' cy='37' r='7'/></g><g fill='%23ffe3a6'><circle cx='88' cy='21' r='2.1'/><circle cx='78' cy='31' r='2.1'/><circle cx='91' cy='34' r='2.1'/><circle cx='32' cy='35' r='2.3'/><circle cx='99' cy='13' r='1.7'/><circle cx='70' cy='51' r='1.4'/><path d='M25 36Q25 43 31 43Q25 43 25 50Q25 43 19 43Q25 43 25 36Z'/></g></svg>");
+  --festive-flake: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-30 -30 60 60' fill='none' stroke='%23edc680' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><path d='M0 0V-27M-7 -22L0 -15L7 -22M0 -12L5 -8L10.4 -6' transform='rotate(0)'/><path d='M0 0V-27M-7 -22L0 -15L7 -22M0 -12L5 -8L10.4 -6' transform='rotate(60)'/><path d='M0 0V-27M-7 -22L0 -15L7 -22M0 -12L5 -8L10.4 -6' transform='rotate(120)'/><path d='M0 0V-27M-7 -22L0 -15L7 -22M0 -12L5 -8L10.4 -6' transform='rotate(180)'/><path d='M0 0V-27M-7 -22L0 -15L7 -22M0 -12L5 -8L10.4 -6' transform='rotate(240)'/><path d='M0 0V-27M-7 -22L0 -15L7 -22M0 -12L5 -8L10.4 -6' transform='rotate(300)'/></svg>");
+}
+
+:is(.cp-heading, .news-album, .dh-display, .wv-stage, .gz) h1,
+:is(.g7-menu, .g7-box, .g7-chest) > h2 {
+  --sprig: clamp(33px, 7.8vw, 81px);
+  width: fit-content;
+  max-width: 100%;
+  padding-inline: calc(var(--sprig) + .27em);
+  margin-inline: auto;
+  position: relative;
+  text-wrap: balance;
+}
+:is(.cp-heading, .news-album, .dh-display, .wv-stage, .gz) h1::before,
+:is(.cp-heading, .news-album, .dh-display, .wv-stage, .gz) h1::after,
+:is(.g7-menu, .g7-box, .g7-chest) > h2::before,
+:is(.g7-menu, .g7-box, .g7-chest) > h2::after {
+  content: '';
+  position: absolute;
+  top: 53%;
+  left: 0;
+  transform: translateY(-50%);
+  width: var(--sprig);
+  aspect-ratio: 2;
+  background: var(--festive-holly) center / contain no-repeat;
+  filter: drop-shadow(0 3px 4px #001b2480);
+  pointer-events: none;
+}
+:is(.cp-heading, .news-album, .dh-display, .wv-stage, .gz) h1::after,
+:is(.g7-menu, .g7-box, .g7-chest) > h2::after {
+  left: auto;
+  right: 0;
+  transform: translateY(-50%) scaleX(-1);
+}
+
+/* A separate binding with foil edges on each half of the spread. */
+.nx-spread .nx-cloth::before {
+  background: var(--festive-holly) left 4px top 4px / clamp(46px, 6vw, 80px) auto no-repeat,
+              var(--festive-holly) right 4px bottom 4px / clamp(46px, 6vw, 80px) auto no-repeat;
+}
+.nx-spread .nx-cloth::after {
+  background: var(--festive-flake) right 9px top 9px / 30px 30px no-repeat,
+              var(--festive-flake) left 9px bottom 9px / 30px 30px no-repeat;
+}
+.sb-photo::after, .sb-letter article::after {
+  content: '';
+  position: absolute;
+  width: 16%;
+  aspect-ratio: 2;
+  top: 3.5%;
+  right: 4%;
+  background: var(--festive-holly) center / contain no-repeat;
+  transform: scaleX(-1) rotate(-24deg);
+  filter: drop-shadow(0 2px 1px #60301a44);
+  pointer-events: none;
+}
+.sb-photo::after { width: 13% }
+.sb-cover .sb-polaroid::before {
+  background: repeating-linear-gradient(125deg, #fff3ddeb 0 .66cqw, #af2438e6 .66cqw 1.33cqw);
+  box-shadow: 0 1px 2px #5220203b;
+}
+.sb .sb-ribbon {
+  background: var(--festive-flake) 50% 27% / 56% auto no-repeat,
+              linear-gradient(90deg, #721224 0 5%, #ffd388 5% 8%, #971d2c 8%, #c22d3e 49%, #971d2c 92%, #ffd388 92% 95%, #721224 95%);
+}
+@media(max-width: 780px) {
+  .nx-spread .nx-cloth::before {
+    background: var(--festive-holly) left 2px top 2px / 40px auto no-repeat;
+  }
+}
+@media(max-width: 375px), (max-height: 480px) {
+  :is(.cp-heading, .news-album, .dh-display, .wv-stage, .gz) h1,
+  :is(.g7-menu, .g7-box, .g7-chest) > h2 { --sprig: 27px; }
+}

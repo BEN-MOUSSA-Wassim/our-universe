@@ -1,0 +1,21 @@
+.finale{min-height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:32px 0 70px;text-align:center}
+.final-stage{position:absolute;inset:0;pointer-events:none;isolation:isolate;overflow:hidden;transition:opacity 1.6s;z-index:-1}
+.finale .final-orb{position:absolute;top:50%;left:50%;width:8vmin;height:8vmin;box-shadow:0 0 4vmin var(--tone);animation:converge 2.7s both}
+@keyframes converge{from{transform:translate(-50%,-50%) rotate(var(--angle)) translateY(-45vmin)}75%{opacity:1;transform:translate(-50%,-50%) rotate(calc(130deg + var(--angle))) translateY(0)}to{transform:translate(-50%,-50%) scale(.24);opacity:0}}
+.love-sky{width:min(75vh,82vw);height:min(75vh,82vw);position:absolute;inset:0;margin:auto;transition:opacity 1s;filter:drop-shadow(0 0 20px #dc983b)}
+.love-sky i{position:absolute;width:var(--r);height:var(--r);background:#ffe8cd;box-shadow:0 0 12px 3px #ffc66d;border-radius:50%;animation:gather 2.2s var(--delay) both}
+@keyframes gather{from{transform:translate(var(--dx),var(--dy));opacity:0}to{transform:none;opacity:1}}
+.final-images img{position:absolute;width:11.6vw;height:15vh;object-fit:cover;border:4px solid #fff1da;box-shadow:0 5px 30px #020211;transform:rotate(var(--rot));animation:around 1.9s var(--delay) both}
+@keyframes around{from{opacity:0;transform:translateY(30%) scale(.45)}}
+.final-letter{padding:clamp(18px,3vw,42px);border:1px solid #edcc85aa;border-radius:28px;background:linear-gradient(#103c39df,#041d24ef);box-shadow:0 0 0 5px #05191fbb,0 0 0 6px #ccb78855;display:flex;align-items:center;flex-direction:column;gap:2vh;width:min(63%,800px);text-shadow:0 1px 7px #031316;animation:reveal 1.3s both}
+.final-letter h1,.final-letter strong{font:clamp(32px,5vh,65px)/1.65 var(--script);color:var(--gold)}
+.final-letter p{font:clamp(22px,3vh,34px)/1.7 var(--serif);text-wrap:balance;animation:reveal 1.3s both;overflow-wrap:anywhere}
+.final-letter strong,.final-letter>span{animation:reveal 1.3s 2.3s backwards}.final-letter>span{color:var(--rose)}
+.final-skip{position:absolute;bottom:3.6%;z-index:2;background:#05282c}
+.reading .love-sky{opacity:.1}.reading .final-images{opacity:.6;transition:opacity 1s}
+@media(max-width:750px){.final-letter{width:87%}.reading .final-stage{opacity:.16}.final-images img{height:12vh;width:18vw}}
+.final-letter .date-mark{font-size:clamp(14px,1.4vw,19px)}
+.final-letter .bough{width:clamp(35px,9vw,75px)}
+.final-letter .final-next{background:linear-gradient(140deg,#a72a36,#721526)}
+.final-letter .final-back{background:#102f32}
+.final-letter .final-back:hover{background:#16483f}

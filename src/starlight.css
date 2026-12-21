@@ -1,0 +1,22 @@
+.sl{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(10px,1.7vh,21px);padding:24px 10px 32px;text-align:center;background:radial-gradient(ellipse at 48% 54%,#38706575,transparent 65%)}
+.sl-label,.sl-action{display:flex;align-items:center;justify-content:center;gap:13px;color:#d8e8da}
+.sl h1{font:clamp(34px,4.1vw,53px)/1.4 var(--script);color:var(--gold)}
+.sl>p{font:clamp(20px,2vw,26px)/1.65 var(--serif);max-width:590px;text-wrap:balance;color:#ffefcf}
+.sl-puzzle{display:flex;position:relative;align-items:center;justify-content:center;padding:15px 0;user-select:none}
+.sl-board{display:grid;grid-template-columns:repeat(3,1fr);width:min(72vw,47vh,420px);border-radius:24px;border:1px solid #ffddb64d;box-shadow:0 16px 70px #020f14b0;background:#051b2099}
+.sl-tile{position:relative;width:100%;aspect-ratio:1;border-radius:21%;border:1px solid #a0e2cd2d;background:linear-gradient(145deg,#16443d88,#09282a);color:#bfd5ce}
+.sl-tile:hover{background:#286050}.sl-tile:focus-visible{z-index:2}
+.sl-tile svg{width:100%;position:absolute;inset:0;transition:transform .36s ease-in-out;filter:drop-shadow(0 0 5px currentColor);fill:#ffeecc}
+.sl-tile path{stroke:currentColor;stroke-width:4;fill:none}
+.sl-tile:disabled{opacity:1}
+.sl-tile.sl-on{color:#ffd295;background:linear-gradient(160deg,#742234,#103636)}
+.sl-tile.sl-helped{border-color:#ffc390}
+.sl-star{position:relative;width:min(10vw,60px);display:flex;align-items:center;justify-content:flex-start;color:#ffb393}
+.sl-right{justify-content:flex-end;color:#ffcf7e}
+.sl-star svg{width:62%;height:auto;filter:drop-shadow(0 0 8px currentColor)}
+.sl-star:before{content:'';width:50%;height:3px;background:currentColor;position:absolute;right:0;box-shadow:0 0 7px currentColor}
+.sl-right:before{right:auto;left:0}
+.sl-won .sl-left{filter:drop-shadow(0 0 15px #ee7762)}.sl-won .sl-on{color:#ffddad}
+.sl-heart{position:absolute;width:50px;height:50px;color:#ee7762;stroke:#ffd5ac;filter:drop-shadow(0 0 14px #cc294b);animation:reveal .7s both}
+.sl .case-stamp{margin:0}
+@media(max-height:480px) and (orientation:landscape){.sl{gap:5px;padding:7px 8px}.sl h1{font-size:22px}.sl p{font-size:16px}.sl-puzzle{padding:2px}}

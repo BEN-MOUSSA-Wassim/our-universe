@@ -1,0 +1,48 @@
+import assert from 'node:assert/strict'
+
+// Run only in an isolated, disposable browser context. Starts on the house page.
+export async function testHome(page){
+ const root=page.locator('.dh')
+ const q=sel=>root.locator(sel)
+ const visit=async i=>{await q('.dh-room').nth(i).click();await q('.dh-interior').waitFor()}
+ await root.waitFor()
+ await q('.dh-holder canvas,.dh-house').first().waitFor()
+ assert.equal(await q('.dh-room').count(),6)
+ if(await q('.dh-turn').count())await q('.dh-turn button').first().click()
+ const fits=async()=>assert.ok(await root.evaluate(e=>e.scrollWidth<=e.clientWidth+4),'dream house overflow')
+ await fits()
+ await q('.dh-swatch').nth(2).click()
+ await q('.dh-decor').nth(1).click()
+ assert.equal(await q('.dh-decor').nth(1).getAttribute('aria-pressed'),'true')
+ assert.equal(await q('.dh-swatch').nth(2).getAttribute('aria-pressed'),'true')
+ await visit(0)
+ const pinned=await q('.dh-pin').getAttribute('aria-pressed')
+ if(pinned!=='true')await q('.dh-pin').click()
+ await visit(5)
+ await q('.dh-photo img').waitFor()
+ assert.equal(await q('.dh-pin').getAttribute('aria-pressed'),'true')
+ await fits()
+ for(const i of [1,2]){
+  await visit(i)
+  await q('.dh-new').click()
+  await q('.dh-notes input').fill('تجربة')
+  await q('.dh-notes textarea').fill('كلمات تجريبية')
+  await q('.dh-save').click()
+  assert.equal(await q('.dh-paper p').innerText(),'كلمات تجريبية')
+  await fits()
+  await q('.dh-delete').click()
+  await q('.dh-delete').click()
+ }
+ await visit(3)
+ await q('.dh-music').click()
+ await page.waitForFunction(()=>document.querySelector('.dh-sunset audio')?.currentTime>0)
+ await q('.dh-music').click()
+ await visit(4)
+ await q('.dh-garden input').fill('حلم جديد')
+ await q('.dh-garden form button').click()
+ await q('.dh-dream').last().click()
+ assert.equal(await q('.dh-dream').last().getAttribute('aria-pressed'),'true')
+ await q('.dh-overview').click()
+ await fits()
+ console.log('OK dream house, decor, 6 rooms, favourites, recipes, letters, balcony audio and garden')
+}

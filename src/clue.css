@@ -1,0 +1,11 @@
+.case-stamp{display:flex;justify-content:center;position:relative;z-index:1;margin:10px auto;perspective:700px}
+.case-stamp .soft{background:linear-gradient(145deg,#4c1421,#09282a);color:var(--gold);border-color:#ffd6a076}
+.case-stamp .case-collect{background:linear-gradient(135deg,#f0d19f,#fff0d7);color:#922839;border-radius:8px;box-shadow:0 3px 14px #1036363d;animation:caseTurn .55s ease both}
+.case-collect b{font:30px/1.24 var(--script);padding-inline:6px}
+@keyframes caseTurn{from{transform:rotateY(-100deg);opacity:.15}}
+.viewer:has(.case-collect) .view-image img{opacity:0;animation:none;transition:opacity .3s}
+.viewer:has(.case-collect) footer{overflow:visible}
+.viewer:has(.case-collect) .case-stamp{position:static;perspective:none}
+.viewer .case-stamp .case-collect{position:absolute;z-index:3;top:20%;width:min(76vw,420px);inset-inline:0;margin:auto;height:53%;flex-direction:column;gap:30px;outline:1px solid #a0582b80;outline-offset:-11px;color:#922839;background:radial-gradient(ellipse,#fff7df,#f5d9bf);font-size:20px;transform:rotate(-3deg)}
+.viewer .case-collect b{width:min(40vw,23vh,174px);aspect-ratio:1;display:grid;place-items:center;border:3px double #90365199;border-radius:50%;box-shadow:0 0 0 7px #f5d7b7,0 0 0 8px #9e3c4f66;font:clamp(46px,10vh,90px) var(--script)}
+.viewer .case-stamp .case-collect:focus-visible{outline:3px solid #a24956}

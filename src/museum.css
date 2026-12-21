@@ -1,0 +1,237 @@
+﻿.mu {
+  --mu-line: #eec88f45;
+  --mu-gold: #ebc98d;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  isolation: isolate;
+  overflow: hidden;
+  background: radial-gradient(ellipse at top, #16443d 2%, #051b20 68%, #04181d);
+  color: #ffefcf;
+  font-family: var(--sans, 'Cairo', sans-serif);
+}
+.mu button {
+  background: none;
+  margin: 0;
+  padding: 0;
+  border: none;
+  appearance: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.mu :focus-visible { outline: 2px solid var(--mu-gold); outline-offset: -2px }
+.mu-stage, .mu-gallery, .mu-vignette, .mu-shade {
+  position: absolute;
+  inset: 0;
+}
+.mu-stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+}
+.mu-stage canvas:focus-visible { outline-color: #fbdda36e }
+.mu-vignette {
+  pointer-events: none;
+  background:
+    linear-gradient(180deg,#04181db3,transparent 22%,transparent 75%,#04181dce),
+    radial-gradient(ellipse at center, transparent 58%,#020f146e);
+}
+.mu button.mu-shade {
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  background: #04181d62;
+}
+.mu-panel {
+  border: 1px solid var(--mu-line);
+  background: #051b20d9;
+  box-shadow: 0 6px 30px #020f143d, inset 0 1px #ffffff0d;
+  backdrop-filter: blur(20px);
+  border-radius: 100px;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.mu-panel button {
+  display: inline-flex;
+  min-height: 42px;
+  min-width: 42px;
+  gap: 9px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 100px;
+  font-size: 14px;
+  line-height: 1.5;
+  white-space: nowrap;
+  transition: background .22s, color .22s;
+}
+.mu-panel button:hover,
+.mu-panel button[aria-current="true"] {
+  background: #f9d2a41a;
+  color: var(--mu-gold);
+}
+.mu-panel svg { width: 19px; height: 19px; stroke-width: 1.65; flex-shrink: 0 }
+.mu-picker, .mu-tools {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  text-align: center;
+}
+.mu-picker {
+  z-index: 3;
+  top: clamp(10px, 2.6vh, 28px);
+  max-width: calc(100% - 100px);
+}
+.mu-head { min-width: min(320px, 100%) }
+.mu-head button.mu-title {
+  flex: 1;
+  padding: 3px 19px;
+  gap: 12px;
+  white-space: normal;
+}
+.mu-title strong { font: 400 22px/1.45 var(--serif, 'Amiri', serif) }
+.mu-title span, .mu-options span {
+  border: 1px solid var(--mu-line);
+  color: var(--mu-gold);
+  height: 25px;
+  width: 25px;
+  display: inline-grid;
+  place-items: center;
+  font-size: 13px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.mu-title svg { width: 14px; color: var(--mu-gold) }
+.mu-title[aria-expanded="true"] svg { transform: rotate(180deg) }
+.mu-options {
+  display: grid;
+  margin-top: 9px;
+  padding: 7px;
+  overflow: auto;
+  max-height: calc(66dvh - 64px);
+  grid-template-columns: 1fr;
+  border-radius: 21px;
+}
+.mu-options button {
+  padding-inline: 12px;
+  gap: 15px;
+  justify-content: start;
+  border-radius: 15px;
+  white-space: normal;
+  text-align: right;
+}
+.mu-options small { font-size: 11px; color: var(--mu-gold) }
+.mu-tools {
+  bottom: max(clamp(14px, 3.7vh, 38px), env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 13px;
+  max-width: calc(100% - 16px);
+  z-index: 1;
+}
+.mu-tools p {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: #fff5ea;
+  text-shadow: 0 1px 8px #000, 0 2px 20px #000;
+  line-height: 1.7;
+}
+.mu-buttons { max-width: 100%; gap: 10px }
+.mu-buttons .mu-tour {
+  padding-inline: 20px;
+  color: #103636;
+  background: linear-gradient(125deg, #eed099, #efd7b5);
+  font-weight: 700;
+}
+.mu-buttons .mu-tour:hover { background: #fff1cd; color: #103636 }
+.mu-tour svg { fill: currentColor; width: 15px; height: 15px }
+.mu-move {
+  display: flex;
+  align-items: center;
+  border-inline-end: 1px solid var(--mu-line);
+  padding-inline-end: 10px;
+}
+.mu-move button { color: #f2e9ea }
+.mu-buttons .mu-open, .mu-buttons .mu-grid-switch { padding-inline: 12px 18px }
+.mu-gallery { overflow: auto; overscroll-behavior: contain; padding: 108px 24px 118px }
+.mu-grid {
+  max-width: 1080px;
+  display: grid;
+  gap: clamp(16px, 2.8vw, 38px);
+  margin-inline: auto;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.mu-grid button, .mu-projector img {
+  border: 2px solid #d4aa6c;
+  outline: 1px solid #a6804e;
+  outline-offset: 4px;
+  background: linear-gradient(120deg, #e5d8c1, #faf3e6);
+  box-shadow: 0 14px 28px #020f1499;
+  cursor: zoom-in;
+}
+.mu-grid button {
+  padding: clamp(4px, .7vw, 10px);
+  aspect-ratio: 1;
+  overflow: hidden;
+  transition: transform .24s;
+}
+.mu-grid button:hover { transform: translateY(-4px) }
+.mu-grid button:focus-visible { outline-offset: 6px; outline: 2px solid #fff }
+.mu-grid img { width: 100%; height: 100%; object-fit: cover; display: block }
+.mu-gallery .mu-projector {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+}
+.mu-projector img {
+  display: block;
+  padding: 6px;
+  max-height: 100%;
+  max-width: 100%;
+  min-height: 0;
+  object-fit: contain;
+}
+.mu-empty {
+  position: absolute;
+  top: 48%;
+  inset-inline: 22px;
+  font: 400 26px/1.75 var(--serif, 'Amiri', serif);
+  text-align: center;
+}
+.mu-still *, .mu-still *::before, .mu-still *::after { transition: none !important }
+@media(max-width: 640px) {
+  .mu-picker { max-width: calc(100% - 92px) }
+  .mu-title strong { font-size: 19px }
+  .mu-head button.mu-title { padding: 0 5px; gap: 8px }
+  .mu-title span, .mu-grid-switch span { display: none }
+  .mu-tools { gap: 9px }
+  .mu-tools p { font-size: 12px }
+  .mu-buttons { gap: 4px }
+  .mu-buttons .mu-tour { padding-inline: 12px }
+  .mu-buttons button { min-width: 38px; font-size: 13px; gap: 6px }
+  .mu-buttons .mu-grid-switch { padding: 0 }
+  .mu-move { padding-inline-end: 4px }
+  .mu-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .mu-gallery { padding-inline: 18px }
+}
+@media(max-width: 365px) {
+  .mu-buttons button { min-width: 34px; font-size: 12px }
+  .mu-buttons .mu-tour { padding-inline: 9px }
+  .mu-head button.mu-title { padding: 0 }
+  .mu-title strong { font-size: 17px }
+}
+@media(max-height: 520px) {
+  .mu-picker { top: 4px }
+  .mu-tools { bottom: 5px }
+  .mu-tools p { display: none }
+  .mu-gallery { padding-block: 68px }
+  .mu-panel button { min-height: 35px }
+}

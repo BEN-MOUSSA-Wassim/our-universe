@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <radialGradient id="night">
+      <stop stop-color="#155454"/>
+      <stop offset="1" stop-color="#051b20"/>
+    </radialGradient>
+    <radialGradient id="glass" cx=".34" cy=".24" r=".78">
+      <stop stop-color="#ff8662"/>
+      <stop offset=".28" stop-color="#ee3440"/>
+      <stop offset=".6" stop-color="#bb0a2d"/>
+      <stop offset=".91" stop-color="#600927"/>
+      <stop offset="1" stop-color="#ed543b"/>
+    </radialGradient>
+    <linearGradient id="foil" x2="1" y2=".6">
+      <stop stop-color="#d48538"/>
+      <stop offset=".3" stop-color="#fff4bc"/>
+      <stop offset=".59" stop-color="#edaa52"/>
+      <stop offset=".79" stop-color="#ffe99e"/>
+      <stop offset="1" stop-color="#cd783b"/>
+    </linearGradient>
+    <path id="glint" d="M0-9Q1-1 7 0Q1 1 0 9Q-1 1-7 0Q-1-1 0-9" fill="#fff2b8"/>
+  </defs>
+  <rect width="128" height="128" fill="url(#night)"/>
+  <circle cx="64" cy="21" r="6.4" fill="none" stroke="#ffdb8d" stroke-width="3.8"/>
+  <rect x="51" y="24" width="26" height="16" rx="4" fill="url(#foil)"/>
+  <path d="M56 27V35M61 27V35M66 27V35M71 27V35" stroke="#aa5321" stroke-width="1.8"/>
+  <circle cx="64" cy="72" r="41" fill="url(#glass)" stroke="url(#foil)" stroke-width="3"/>
+  <path d="M31 67Q33 43 56 39Q41 48 31 67" fill="#ffe5bd" opacity=".8"/>
+  <path d="M64 41L69 60L83 53L76 67L95 72L76 77L83 91L69 84L64 103L59 84L45 91L52 77L33 72L52 67L45 53L59 60Z" fill="url(#foil)"/>
+  <path d="M64 41V72L59 60ZM95 72H64L76 67ZM64 103V72L69 84ZM33 72H64L52 77Z" fill="#fffae0"/>
+  <circle cx="64" cy="72" r="4" fill="#fffbe3"/>
+  <use href="#glint" x="99" y="30"/>
+  <use href="#glint" x="24" y="37" transform="translate(6 9) scale(.75)"/>
+  <use href="#glint" x="21" y="102" transform="translate(10 51) scale(.5)"/>
+  <use href="#glint" x="108" y="93" transform="translate(54 46) scale(.5)"/>
+</svg>

@@ -1,0 +1,12 @@
+{
+  "name":"our-universe",
+  "version":"1.0.0",
+  "private":true,
+  "type":"module",
+  "scripts":{"dev":"vite","build":"tsc --noEmit && vite build","check":"tsc --noEmit","test":"node tests/browser.mjs","test:chapter":"node tests/dayletters.mjs && node tests/chapter.mjs","test:gifts":"node tests/gifts.mjs","test:news":"node tests/news.mjs"},
+  "dependencies":{
+    "@fontsource/amiri":"^5.2.5","@fontsource/aref-ruqaa":"^5.2.5","@fontsource-variable/cairo":"^5.2.5","@fontsource/cinzel":"^5.2.5",
+    "react":"^19.1.1","react-dom":"^19.1.1","leaflet":"^1.9.4","three":"^0.180.0","lucide-react":"^0.544.0"
+  },
+  "devDependencies":{"@types/leaflet":"^1.9.19","@types/three":"^0.180.0","@types/react":"^19.1.11","@types/react-dom":"^19.1.9","vite":"^7.1.7","typescript":"~5.9.2","@vitejs/plugin-react":"^5.0.4","playwright-core":"^1.55.0"}
+}
