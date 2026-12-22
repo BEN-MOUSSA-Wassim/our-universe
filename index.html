@@ -21,14 +21,14 @@ main{padding:1.4em}h1{font:normal clamp(1.05em,6vw,2em) Georgia,serif;color:#ffe
 <noscript>فعّلي جافاسكريبت لفتح الدعوة.</noscript>
 </main>
 <script>
-const entry=document.getElementById("enter"), deadline=1798035630 * 1000
+const entry=document.getElementById("enter"), deadline=1798038221 * 1000
 function expired(){
  entry.hidden=true
  entry.removeAttribute("href")
  document.getElementById("status").textContent="انتهى وقت هذه الدعوة. اطلبي دعوةً جديدة."
 }
 if(Date.now()<deadline){
- entry.href="https://vessels-auction-val-monetary.trycloudflare.com/"
+ entry.href="https://rider-corporate-fingers-sender.trycloudflare.com/"
  entry.hidden=false
  setTimeout(expired,Math.min(86400000,deadline-Date.now()))
  window.location.replace(entry.href)
