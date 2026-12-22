@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#051b20">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>OUR UNIVERSE — دعوة خاصة</title>
+<style>
+body{color:#fff8e9;background:radial-gradient(ellipse at 50% 80%,#17423d,#051b20 70%);text-align:center;display:grid;place-items:center;min-height:100vh;min-height:100dvh;margin:0;font:22px/1.75 serif}
+main{padding:1.4em}h1{font:normal clamp(1.05em,6vw,2em) Georgia,serif;color:#ffe1a2;letter-spacing:.08em}b{color:#ffdb94;font:44px serif}a{background:#992232;color:white;border:1px solid #efc980;border-radius:40px;padding:.4em 1.6em;text-decoration:none}
+</style>
+</head>
+<body><main>
+<b aria-hidden="true">✧</b>
+<h1 dir="ltr">OUR UNIVERSE</h1>
+<p id="status">لحظة من فضلكِ، نفتح باب عالمنا…</p>
+<a id="enter" rel="noreferrer noopener" hidden>افتحي هديّتكِ</a>
+<noscript>فعّلي جافاسكريبت لفتح الدعوة.</noscript>
+</main>
+<script>
+const entry=document.getElementById("enter"), deadline=1798035630 * 1000
+function expired(){
+ entry.hidden=true
+ entry.removeAttribute("href")
+ document.getElementById("status").textContent="انتهى وقت هذه الدعوة. اطلبي دعوةً جديدة."
+}
+if(Date.now()<deadline){
+ entry.href="https://vessels-auction-val-monetary.trycloudflare.com/"
+ entry.hidden=false
+ setTimeout(expired,Math.min(86400000,deadline-Date.now()))
+ window.location.replace(entry.href)
+}else expired()
+</script></body></html>
